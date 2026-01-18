@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+table {
+  font-family: Arial, Helvetica, sans-serif;
+  border-collapse: collapse;
+  width: 100%;
+}
+
+td, th {
+  border: 1px solid #ddd;
+  padding: 8px;
+}
+
+tr:nth-child(even){background-color: #f2f2f2;}
+
+tr:hover {background-color: #ddd;}
+
+th {
+  padding-top: 12px;
+  padding-bottom: 12px;
+  text-align: left;
+  background-color: #04AA6D;
+  color: white;
+}
+</style>
+</head>
+<body>
+
+<h1>Pending LIST</h1>
+
+<table>
+  <tr>
+    <th>Project NAME</th>
+    <th>Descriptions</th>
+    <th>Status</th>
+  </tr>
+  {% for s in statusPending %}
+  <tr>
+    <td>{{s.projectName}}</td>
+    <td>{{s.Description}}</td>
+    <td>{{s.status}}</td>
+  </tr>
+  {% endfor %}
+
+</table>
+
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+table {
+  font-family: Arial, Helvetica, sans-serif;
+  border-collapse: collapse;
+  width: 100%;
+}
+
+td, th {
+  border: 1px solid #ddd;
+  padding: 8px;
+}
+
+tr:nth-child(even){background-color: #f2f2f2;}
+
+tr:hover {background-color: #ddd;}
+
+th {
+  padding-top: 12px;
+  padding-bottom: 12px;
+  text-align: left;
+  background-color: #04AA6D;
+  color: white;
+}
+</style>
+</head>
+<body>
+
+<h1>Ongoing LIST</h1>
+
+<table>
+  <tr>
+    <th>Project NAME</th>
+    <th>Descriptions</th>
+    <th>Status</th>
+  </tr>
+  {% for t in statusongoing %}
+  <tr>
+    <td>{{t.projectName}}</td>
+    <td>{{t.Description}}</td>
+    <td>{{t.status}}</td>
+  </tr>
+  {% endfor %}
+
+</table>
+
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+table {
+  font-family: Arial, Helvetica, sans-serif;
+  border-collapse: collapse;
+  width: 100%;
+}
+
+td, th {
+  border: 1px solid #ddd;
+  padding: 8px;
+}
+
+tr:nth-child(even){background-color: #f2f2f2;}
+
+tr:hover {background-color: #ddd;}
+
+th {
+  padding-top: 12px;
+  padding-bottom: 12px;
+  text-align: left;
+  background-color: #04AA6D;
+  color: white;
+}
+</style>
+</head>
+<body>
+
+<h1>Completed LIST</h1>
+
+<table>
+  <tr>
+    <th>Project NAME</th>
+    <th>Descriptions</th>
+    <th>Status</th>
+  </tr>
+  {% for u in statuscompleted %}
+  <tr>
+    <td>{{u.projectName}}</td>
+    <td>{{u.Description}}</td>
+    <td>{{u.status}}</td>
+  </tr>
+  {% endfor %}
+
+</table>
+
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+table {
+  font-family: Arial, Helvetica, sans-serif;
+  border-collapse: collapse;
+  width: 100%;
+}
+
+td, th {
+  border: 1px solid #ddd;
+  padding: 8px;
+}
+
+tr:nth-child(even){background-color: #f2f2f2;}
+
+tr:hover {background-color: #ddd;}
+
+th {
+  padding-top: 12px;
+  padding-bottom: 12px;
+  text-align: left;
+  background-color: #04AA6D;
+  color: white;
+}
+</style>
+</head>
+<body>
+
+<h1>ALL Status LIST</h1>
+<form action=""  method="GET">
+    <label for="status">select status</label>
+  <select id="country" name="status">
+    <option value=''>---status---</option>
+    <option value='Pending' {% if selectedstatus  ==  'Pending' %}selected{% endif %}>Pending</option>
+    <option value='Ongoing'{% if selectedstatus  ==  'Ongoing' %}selected{% endif %}>Ongoing</option>
+    <option value='Completed'{% if selectedstatus  ==  'Completed' %}selected{% endif %}>Completed</option>
+  </select>
+  <button type="submit">Filter</button>
+  <a href="{% url 'statuspage' %}">CLEAR</a>
+</form>
+
+<table>
+  <tr>
+    <th>Project NAME</th>
+    <th>Descriptions</th>
+    <th>Status</th>
+  </tr>
+  {% for j in statusget1 %}
+  <tr>
+    <td>{{j.projectName}}</td>
+    <td>{{j.Description}}</td>
+    <td>{{j.status}}</td>
+  </tr>
+  {% endfor %}
+
+</table>
+</body>
+</html>
+
+
